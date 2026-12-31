@@ -382,8 +382,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>
 SAMPLING FOR MODEL 'stanmarg' NOW (CHAIN 1).
 Chain 1: 
-Chain 1: Gradient evaluation took 0.000929 seconds
-Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 9.29 seconds.
+Chain 1: Gradient evaluation took 0.000849 seconds
+Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 8.49 seconds.
 Chain 1: Adjust your expectations accordingly!
 Chain 1: 
 Chain 1: 
@@ -400,15 +400,15 @@ Chain 1: Iteration: 1250 / 1500 [ 83%]  (Sampling)
 Chain 1: Iteration: 1400 / 1500 [ 93%]  (Sampling)
 Chain 1: Iteration: 1500 / 1500 [100%]  (Sampling)
 Chain 1: 
-Chain 1:  Elapsed Time: 15.819 seconds (Warm-up)
-Chain 1:                17.362 seconds (Sampling)
-Chain 1:                33.181 seconds (Total)
+Chain 1:  Elapsed Time: 8.166 seconds (Warm-up)
+Chain 1:                16.453 seconds (Sampling)
+Chain 1:                24.619 seconds (Total)
 Chain 1: 
 
 SAMPLING FOR MODEL 'stanmarg' NOW (CHAIN 2).
 Chain 2: 
-Chain 2: Gradient evaluation took 0.000506 seconds
-Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 5.06 seconds.
+Chain 2: Gradient evaluation took 0.000575 seconds
+Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 5.75 seconds.
 Chain 2: Adjust your expectations accordingly!
 Chain 2: 
 Chain 2: 
@@ -425,15 +425,15 @@ Chain 2: Iteration: 1250 / 1500 [ 83%]  (Sampling)
 Chain 2: Iteration: 1400 / 1500 [ 93%]  (Sampling)
 Chain 2: Iteration: 1500 / 1500 [100%]  (Sampling)
 Chain 2: 
-Chain 2:  Elapsed Time: 9.538 seconds (Warm-up)
-Chain 2:                16.311 seconds (Sampling)
-Chain 2:                25.849 seconds (Total)
+Chain 2:  Elapsed Time: 11.693 seconds (Warm-up)
+Chain 2:                18.613 seconds (Sampling)
+Chain 2:                30.306 seconds (Total)
 Chain 2: 
 
 SAMPLING FOR MODEL 'stanmarg' NOW (CHAIN 3).
 Chain 3: 
-Chain 3: Gradient evaluation took 0.000308 seconds
-Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 3.08 seconds.
+Chain 3: Gradient evaluation took 0.000507 seconds
+Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 5.07 seconds.
 Chain 3: Adjust your expectations accordingly!
 Chain 3: 
 Chain 3: 
@@ -450,21 +450,19 @@ Chain 3: Iteration: 1250 / 1500 [ 83%]  (Sampling)
 Chain 3: Iteration: 1400 / 1500 [ 93%]  (Sampling)
 Chain 3: Iteration: 1500 / 1500 [100%]  (Sampling)
 Chain 3: 
-Chain 3:  Elapsed Time: 13.6 seconds (Warm-up)
-Chain 3:                15.773 seconds (Sampling)
-Chain 3:                29.373 seconds (Total)
-Chain 3: </code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Computing post-estimation metrics (including lvs if requested)...</code></pre>
+Chain 3:  Elapsed Time: 10.541 seconds (Warm-up)
+Chain 3:                15.003 seconds (Sampling)
+Chain 3:                25.544 seconds (Total)
+Chain 3: 
+Computing post-estimation metrics (including lvs if requested)...</code></pre>
 </div>
 </div>
 <p><strong>Model Description</strong>: A single multi-group Bayesian SEM object that estimates the three-factor confirmatory factor analysis separately for each school.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsem_builder</span>() <span class="sc">|&gt;</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_group</span>(<span class="at">name =</span> <span class="st">"Pasteur"</span>, <span class="at">object =</span> bfit, <span class="at">x =</span> <span class="sc">-</span><span class="dv">35</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_group</span>(<span class="at">name =</span><span class="st">"Grant-White"</span>, <span class="at">object =</span> bfit, <span class="at">x =</span> <span class="dv">35</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">launch</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsem_builder</span>() <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_group</span>(<span class="at">name =</span> <span class="st">"Pasteur"</span>, <span class="at">object =</span> bfit, <span class="at">x =</span> <span class="sc">-</span><span class="dv">35</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_group</span>(<span class="at">name =</span><span class="st">"Grant-White"</span>, <span class="at">object =</span> bfit, <span class="at">x =</span> <span class="dv">35</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">launch</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -516,22 +514,22 @@ Chain 3: </code></pre>
 <p>This methodology combines the analytical advantages of a multi-group Bayesian framework with customized graphical representations from <code>semPlot</code>.</p>
 <p><strong>Use case</strong>: Pre-generated diagrams for individual groups utilizing a single Bayesian model with group-specific display parameters.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot.new</span>() <span class="co"># to prevent error, reset the plotting space</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>sem_paths <span class="ot">&lt;-</span> <span class="fu">semPaths</span>(bfit, <span class="at">layout =</span> <span class="st">"tree2"</span>,</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>                      <span class="at">what =</span> <span class="st">"paths"</span>,</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>                      <span class="at">intercepts =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>                      <span class="at">whatLabels =</span> <span class="st">"est"</span>,</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>                      <span class="at">style =</span> <span class="st">"lisrel"</span>,</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>                      <span class="at">residuals =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sem_paths1 <span class="ot">&lt;-</span> sem_paths[[<span class="dv">1</span>]]</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>sem_paths2 <span class="ot">&lt;-</span> sem_paths[[<span class="dv">2</span>]]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot.new</span>() <span class="co"># to prevent error, reset the plotting space</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>sem_paths <span class="ot">&lt;-</span> <span class="fu">semPaths</span>(bfit, <span class="at">layout =</span> <span class="st">"tree2"</span>,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                      <span class="at">what =</span> <span class="st">"paths"</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                      <span class="at">intercepts =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>                      <span class="at">whatLabels =</span> <span class="st">"est"</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>                      <span class="at">style =</span> <span class="st">"lisrel"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>                      <span class="at">residuals =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>sem_paths1 <span class="ot">&lt;-</span> sem_paths[[<span class="dv">1</span>]]</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>sem_paths2 <span class="ot">&lt;-</span> sem_paths[[<span class="dv">2</span>]]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p><strong>Visualizations</strong>: The multi-group <code>semPaths</code> output is split into two separate plot objects (<code>sem_paths1</code> and <code>sem_paths2</code>), each containing the pre-rendered diagram for one school group with parameter estimates displayed.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsem_builder</span>() <span class="sc">|&gt;</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_group</span>(<span class="st">"Ptr"</span>, <span class="at">model =</span> bfit, <span class="at">object =</span> sem_paths1, <span class="at">x =</span> <span class="sc">-</span><span class="dv">35</span>, <span class="at">level =</span> <span class="st">"Pasteur"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_group</span>(<span class="st">"GW"</span>, <span class="at">model =</span> bfit, <span class="at">object =</span> sem_paths2, <span class="at">x =</span> <span class="dv">35</span>, <span class="at">level =</span> <span class="st">"Grant-White"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">launch</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsem_builder</span>() <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_group</span>(<span class="st">"Ptr"</span>, <span class="at">model =</span> bfit, <span class="at">object =</span> sem_paths1, <span class="at">x =</span> <span class="sc">-</span><span class="dv">35</span>, <span class="at">level =</span> <span class="st">"Pasteur"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_group</span>(<span class="st">"GW"</span>, <span class="at">model =</span> bfit, <span class="at">object =</span> sem_paths2, <span class="at">x =</span> <span class="dv">35</span>, <span class="at">level =</span> <span class="st">"Grant-White"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">launch</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -562,17 +560,17 @@ Chain 3: </code></pre>
 <p>This strategy approaches each group as entirely separate entities, applying distinct Bayesian models to partitioned datasets.</p>
 <p><strong>Use case</strong>: Fully autonomous Bayesian models applied to subgroup data with independent estimation procedures.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>HolzingerSwineford1939P <span class="ot">&lt;-</span> HolzingerSwineford1939[<span class="fu">which</span>(HolzingerSwineford1939<span class="sc">$</span>school <span class="sc">==</span> <span class="st">'Pasteur'</span>),]</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>HolzingerSwineford1939GW <span class="ot">&lt;-</span> HolzingerSwineford1939[<span class="fu">which</span>(HolzingerSwineford1939<span class="sc">$</span>school <span class="sc">==</span> <span class="st">'Grant-White'</span>),]</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>bfitP <span class="ot">&lt;-</span> <span class="fu">bsem</span>(lavaan_string, <span class="at">data =</span> HolzingerSwineford1939P)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>HolzingerSwineford1939P <span class="ot">&lt;-</span> HolzingerSwineford1939[<span class="fu">which</span>(HolzingerSwineford1939<span class="sc">$</span>school <span class="sc">==</span> <span class="st">'Pasteur'</span>),]</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>HolzingerSwineford1939GW <span class="ot">&lt;-</span> HolzingerSwineford1939[<span class="fu">which</span>(HolzingerSwineford1939<span class="sc">$</span>school <span class="sc">==</span> <span class="st">'Grant-White'</span>),]</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>bfitP <span class="ot">&lt;-</span> <span class="fu">bsem</span>(lavaan_string, <span class="at">data =</span> HolzingerSwineford1939P)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 SAMPLING FOR MODEL 'stanmarg' NOW (CHAIN 1).
 Chain 1: 
-Chain 1: Gradient evaluation took 0.000213 seconds
-Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 2.13 seconds.
+Chain 1: Gradient evaluation took 0.00057 seconds
+Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 5.7 seconds.
 Chain 1: Adjust your expectations accordingly!
 Chain 1: 
 Chain 1: 
@@ -589,15 +587,15 @@ Chain 1: Iteration: 1250 / 1500 [ 83%]  (Sampling)
 Chain 1: Iteration: 1400 / 1500 [ 93%]  (Sampling)
 Chain 1: Iteration: 1500 / 1500 [100%]  (Sampling)
 Chain 1: 
-Chain 1:  Elapsed Time: 5.165 seconds (Warm-up)
-Chain 1:                3.968 seconds (Sampling)
-Chain 1:                9.133 seconds (Total)
+Chain 1:  Elapsed Time: 4.997 seconds (Warm-up)
+Chain 1:                6.74 seconds (Sampling)
+Chain 1:                11.737 seconds (Total)
 Chain 1: 
 
 SAMPLING FOR MODEL 'stanmarg' NOW (CHAIN 2).
 Chain 2: 
-Chain 2: Gradient evaluation took 0.000209 seconds
-Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 2.09 seconds.
+Chain 2: Gradient evaluation took 0.000342 seconds
+Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 3.42 seconds.
 Chain 2: Adjust your expectations accordingly!
 Chain 2: 
 Chain 2: 
@@ -614,15 +612,15 @@ Chain 2: Iteration: 1250 / 1500 [ 83%]  (Sampling)
 Chain 2: Iteration: 1400 / 1500 [ 93%]  (Sampling)
 Chain 2: Iteration: 1500 / 1500 [100%]  (Sampling)
 Chain 2: 
-Chain 2:  Elapsed Time: 3.18 seconds (Warm-up)
-Chain 2:                4.93 seconds (Sampling)
-Chain 2:                8.11 seconds (Total)
+Chain 2:  Elapsed Time: 4.442 seconds (Warm-up)
+Chain 2:                5.865 seconds (Sampling)
+Chain 2:                10.307 seconds (Total)
 Chain 2: 
 
 SAMPLING FOR MODEL 'stanmarg' NOW (CHAIN 3).
 Chain 3: 
-Chain 3: Gradient evaluation took 0.000173 seconds
-Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 1.73 seconds.
+Chain 3: Gradient evaluation took 0.000275 seconds
+Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 2.75 seconds.
 Chain 3: Adjust your expectations accordingly!
 Chain 3: 
 Chain 3: 
@@ -639,11 +637,13 @@ Chain 3: Iteration: 1250 / 1500 [ 83%]  (Sampling)
 Chain 3: Iteration: 1400 / 1500 [ 93%]  (Sampling)
 Chain 3: Iteration: 1500 / 1500 [100%]  (Sampling)
 Chain 3: 
-Chain 3:  Elapsed Time: 3.462 seconds (Warm-up)
-Chain 3:                5.315 seconds (Sampling)
-Chain 3:                8.777 seconds (Total)
-Chain 3: 
-Computing post-estimation metrics (including lvs if requested)...</code></pre>
+Chain 3:  Elapsed Time: 3.418 seconds (Warm-up)
+Chain 3:                7.887 seconds (Sampling)
+Chain 3:                11.305 seconds (Total)
+Chain 3: </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Computing post-estimation metrics (including lvs if requested)...</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot.new</span>()</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>sem_pathsP <span class="ot">&lt;-</span> <span class="fu">semPaths</span>(bfitP, <span class="at">layout =</span> <span class="st">"tree2"</span>,</span>
@@ -665,8 +665,8 @@ Computing post-estimation metrics (including lvs if requested)...</code></pre>
 <pre><code>
 SAMPLING FOR MODEL 'stanmarg' NOW (CHAIN 1).
 Chain 1: 
-Chain 1: Gradient evaluation took 0.000696 seconds
-Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 6.96 seconds.
+Chain 1: Gradient evaluation took 0.000203 seconds
+Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 2.03 seconds.
 Chain 1: Adjust your expectations accordingly!
 Chain 1: 
 Chain 1: 
@@ -683,15 +683,15 @@ Chain 1: Iteration: 1250 / 1500 [ 83%]  (Sampling)
 Chain 1: Iteration: 1400 / 1500 [ 93%]  (Sampling)
 Chain 1: Iteration: 1500 / 1500 [100%]  (Sampling)
 Chain 1: 
-Chain 1:  Elapsed Time: 2.834 seconds (Warm-up)
-Chain 1:                4.597 seconds (Sampling)
-Chain 1:                7.431 seconds (Total)
+Chain 1:  Elapsed Time: 3.031 seconds (Warm-up)
+Chain 1:                4.468 seconds (Sampling)
+Chain 1:                7.499 seconds (Total)
 Chain 1: 
 
 SAMPLING FOR MODEL 'stanmarg' NOW (CHAIN 2).
 Chain 2: 
-Chain 2: Gradient evaluation took 0.000259 seconds
-Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 2.59 seconds.
+Chain 2: Gradient evaluation took 0.000339 seconds
+Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 3.39 seconds.
 Chain 2: Adjust your expectations accordingly!
 Chain 2: 
 Chain 2: 
@@ -708,15 +708,15 @@ Chain 2: Iteration: 1250 / 1500 [ 83%]  (Sampling)
 Chain 2: Iteration: 1400 / 1500 [ 93%]  (Sampling)
 Chain 2: Iteration: 1500 / 1500 [100%]  (Sampling)
 Chain 2: 
-Chain 2:  Elapsed Time: 2.619 seconds (Warm-up)
-Chain 2:                5.037 seconds (Sampling)
-Chain 2:                7.656 seconds (Total)
+Chain 2:  Elapsed Time: 2.562 seconds (Warm-up)
+Chain 2:                5.272 seconds (Sampling)
+Chain 2:                7.834 seconds (Total)
 Chain 2: 
 
 SAMPLING FOR MODEL 'stanmarg' NOW (CHAIN 3).
 Chain 3: 
-Chain 3: Gradient evaluation took 0.000341 seconds
-Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 3.41 seconds.
+Chain 3: Gradient evaluation took 0.000303 seconds
+Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 3.03 seconds.
 Chain 3: Adjust your expectations accordingly!
 Chain 3: 
 Chain 3: 
@@ -733,9 +733,9 @@ Chain 3: Iteration: 1250 / 1500 [ 83%]  (Sampling)
 Chain 3: Iteration: 1400 / 1500 [ 93%]  (Sampling)
 Chain 3: Iteration: 1500 / 1500 [100%]  (Sampling)
 Chain 3: 
-Chain 3:  Elapsed Time: 3.222 seconds (Warm-up)
-Chain 3:                4.36 seconds (Sampling)
-Chain 3:                7.582 seconds (Total)
+Chain 3:  Elapsed Time: 3.151 seconds (Warm-up)
+Chain 3:                4.733 seconds (Sampling)
+Chain 3:                7.884 seconds (Total)
 Chain 3: 
 Computing post-estimation metrics (including lvs if requested)...</code></pre>
 </div>

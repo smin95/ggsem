@@ -792,19 +792,19 @@ draw_annotations <- function(annotations_data, zoom_level = 1) {
 
       # Add annotation to the plot
       ggplot2::annotate("label",
-               x = annotations_data$x[i],
-               y = annotations_data$y[i],
-               label = annotation_text,
-               size = adjusted_size,
-               color = annotations_data$color[i],
-               fill = annotations_data$fill[i],
-               alpha = annotations_data$alpha[i],
-               angle = annotations_data$angle[i],
-               family = annotations_data$font[i],
-               fontface = annotations_data$fontface[i],
-               hjust = annotations_data$hjust[i],
-               vjust = annotations_data$vjust[i],
-               linewidth = NA
+                        x = annotations_data$x[i],
+                        y = annotations_data$y[i],
+                        label = annotation_text,
+                        size = adjusted_size,
+                        color = annotations_data$color[i],
+                        fill = annotations_data$fill[i],
+                        alpha = annotations_data$alpha[i],
+                        angle = annotations_data$angle[i],
+                        family = annotations_data$font[i],
+                        fontface = annotations_data$fontface[i],
+                        hjust = annotations_data$hjust[i],
+                        vjust = annotations_data$vjust[i],
+                        linewidth = NA
       )
     })
     return(layers)
@@ -847,23 +847,23 @@ draw_loops <- function(loops_data, zoom_level = 1) {
 
       if (loops_data$two_way[i] == FALSE) {
         ggplot2::annotate("path",
-                 x = x_rotated,
-                 y = y_rotated,
-                 color = loops_data$color[i],
-                 linewidth = loops_data$width[i] / zoom_level,
-                 alpha = loops_data$alpha[i],
-                 arrow = grid::arrow(type = loops_data$arrow_type[i],
-                               length = grid::unit(loops_data$arrow_size[i] / zoom_level, "inches")))
+                          x = x_rotated,
+                          y = y_rotated,
+                          color = loops_data$color[i],
+                          linewidth = loops_data$width[i] / zoom_level,
+                          alpha = loops_data$alpha[i],
+                          arrow = grid::arrow(type = loops_data$arrow_type[i],
+                                              length = grid::unit(loops_data$arrow_size[i] / zoom_level, "inches")))
       } else {
         ggplot2::annotate("path",
-                 x = x_rotated,
-                 y = y_rotated,
-                 color = loops_data$color[i],
-                 linewidth = loops_data$width[i] / zoom_level,
-                 alpha = loops_data$alpha[i],
-                 arrow = grid::arrow(type = loops_data$arrow_type[i],
-                               ends = "both",
-                               length = grid::unit(loops_data$arrow_size[i] / zoom_level, "inches")))
+                          x = x_rotated,
+                          y = y_rotated,
+                          color = loops_data$color[i],
+                          linewidth = loops_data$width[i] / zoom_level,
+                          alpha = loops_data$alpha[i],
+                          arrow = grid::arrow(type = loops_data$arrow_type[i],
+                                              ends = "both",
+                                              length = grid::unit(loops_data$arrow_size[i] / zoom_level, "inches")))
       }
     })
     return(layers)
@@ -2398,7 +2398,14 @@ generate_graph_from_qgraph <- function(network_object,
                                        flip_direction = NULL,
                                        rotate_layout = FALSE,
                                        rotate_angle = 0,
-                                       which_group = "1") {
+                                       which_group = "1",
+                                       log_fn = NULL) {
+
+  if (is.null(log_fn)) {
+    log_fn <- function(msg, type = "default", duration = 5, ...) {
+      message(sprintf("[%s] %s", type, msg))
+    }
+  }
 
   apply_modifications <- function(data, modifications, config, mode) {
     if (is.null(modifications) || nrow(modifications) == 0) return(data)
@@ -2498,7 +2505,7 @@ generate_graph_from_qgraph <- function(network_object,
     edge_weights <- igraph::E(igraph_obj)$weight
 
     if (any(edge_weights < 0, na.rm = TRUE)) {
-      log_notification(
+      log_fn(
         paste("Warning: Network contains", sum(edge_weights < 0, na.rm = TRUE),
               "negative edge weights. Taking absolute values for clustering."),
         type = "warning",
@@ -2513,7 +2520,7 @@ generate_graph_from_qgraph <- function(network_object,
     }
 
     if (!igraph::is_connected(igraph_obj)) {
-      log_notification(
+      log_fn(
         "Network is not fully connected. Clustering results may be fragmented.",
         type = "warning",
         duration = 5
@@ -2531,22 +2538,22 @@ generate_graph_from_qgraph <- function(network_object,
         "fast_greedy" = cluster_fast_greedy(igraph_obj, weights = igraph::E(igraph_obj)$weight)
       )
     }, error = function(e) {
-      log_notification(
+      log_fn(
         paste("Clustering failed:", e$message, "Using fallback clustering."),
         type = "warning",
         duration = 5
       )
 
       tryCatch({
-        cluster_spinglass(igraph_obj, weights = abs(igraph::E(igraph_obj)$weight))
+        igraph::cluster_spinglass(igraph_obj, weights = abs(igraph::E(igraph_obj)$weight))
       }, error = function(e2) {
-        components(igraph_obj)$membership
+        igraph::components(igraph_obj)$membership
       })
     })
 
     if (!is.null(communities)) {
       if (inherits(communities, "communities")) {
-        nodes$community <- membership(communities)
+        nodes$community <- igraph::membership(communities)
         num_clusters <- max(nodes$community, na.rm = TRUE)
       } else if (is.numeric(communities) || is.integer(communities)) {
         nodes$community <- communities
@@ -2600,7 +2607,7 @@ generate_graph_from_qgraph <- function(network_object,
     max_colors <- palette_max_colors[[cluster_palette]]
 
     if (cluster_palette != "rainbow" && num_clusters > max_colors) {
-      log_notification(
+      log_fn(
         paste(cluster_palette, "supports a maximum of", max_colors, "colors. Falling back to Rainbow palette."),
         type = "warning",
         duration = 5
@@ -6118,7 +6125,7 @@ generate_graph_from_diagrammeR <- function(fit, relative_x_position = 25, relati
       filter(nchar(attrs) > 0)  |>
       mutate(
         attrs = purrr::map(attrs, ~stringr::str_split(.x, ",\\s*")[[1]] |>
-                      purrr::discard(~.x == ""))  # Remove empty attributes
+                             purrr::discard(~.x == ""))  # Remove empty attributes
       ) |>
       tidyr::unnest(attrs) |>
       mutate(
@@ -7338,7 +7345,14 @@ generate_graph_from_network <- function(graph,
                                         apply_bipartite_edges = FALSE,
                                         apply_bipartite_annotations = FALSE,
                                         last_state = NULL,
-                                        which_group = "1") {
+                                        which_group = "1",
+                                        log_fn = NULL) {
+
+  if (is.null(log_fn)) {
+    log_fn <- function(msg, type = "default", duration = 5, ...) {
+      message(sprintf("[%s] %s", type, msg))
+    }
+  }
 
   apply_modifications <- function(data, modifications, config, mode) {
     if (is.null(modifications) || nrow(modifications) == 0) return(data)
@@ -7388,7 +7402,7 @@ generate_graph_from_network <- function(graph,
     if (!is.null(edge_weights) && any(edge_weights < 0, na.rm = TRUE)) {
       n_negative <- sum(edge_weights < 0, na.rm = TRUE)
 
-      log_notification(
+      log_fn(
         paste("Warning: Network contains", n_negative,
               "negative edge weights. Taking absolute values for clustering."),
         type = "warning",
@@ -7405,7 +7419,7 @@ generate_graph_from_network <- function(graph,
     }
 
     if (!igraph::is_connected(graph)) {
-      log_notification(
+      log_fn(
         "Network is not fully connected. Clustering results may be fragmented.",
         type = "warning",
         duration = 5
@@ -7428,19 +7442,19 @@ generate_graph_from_network <- function(graph,
       )
 
       tryCatch({
-        cluster_spinglass(graph, weights = if(!is.null(igraph::E(graph)$weight)) abs(igraph::E(graph)$weight))
+        igraph::cluster_spinglass(graph, weights = if(!is.null(igraph::E(graph)$weight)) abs(igraph::E(graph)$weight))
       }, error = function(e2) {
         tryCatch({
-          cluster_edge_betweenness(graph, weights = if(!is.null(igraph::E(graph)$weight)) abs(igraph::E(graph)$weight))
+          igraph::cluster_edge_betweenness(graph, weights = if(!is.null(igraph::E(graph)$weight)) abs(igraph::E(graph)$weight))
         }, error = function(e3) {
-          components(graph)$membership
+          igraph::components(graph)$membership
         })
       })
     })
 
     if (!is.null(communities)) {
       if (inherits(communities, "communities")) {
-        nodes$community <- membership(communities)
+        nodes$community <- igraph::membership(communities)
         num_clusters <- max(nodes$community, na.rm = TRUE)
       } else if (is.numeric(communities) || is.integer(communities)) {
         nodes$community <- communities
@@ -7495,7 +7509,7 @@ generate_graph_from_network <- function(graph,
     max_colors <- palette_max_colors[[cluster_palette]]
 
     if (cluster_palette != "rainbow" && num_clusters > max_colors) {
-      log_notification(
+      log_fn(
         paste(cluster_palette, "supports a maximum of", max_colors, "colors. Falling back to Rainbow palette."),
         type = "warning",
         duration = 5
@@ -8030,6 +8044,7 @@ generate_graph_from_network <- function(graph,
        annotations = as.data.frame(annotations))
 }
 
+
 adjust_edge_coordinates <- function(lines_df, edge_list, points_df, auto_endpoint_spacing = 0) {
   for (i in 1:nrow(lines_df)) {
     start_index <- edge_list[i, 1]
@@ -8531,12 +8546,12 @@ fit_to_lavstring <- function(fit) {
 
   # Try to extract from call first (preserves original formatting)
   model_string <- tryCatch({
-    if (is.name(fit@call$model)) {
+    if (is.name(lavaan::lavInspect(fit, "call")$model)) {
       # Case 1: Model stored in a variable
-      eval(fit@call$model, envir = environment(fit@call))
-    } else if (is.character(fit@call$model)) {
+      eval(lavaan::lavInspect(fit, "call")$model, envir = environment(as.call(lavaan::lavInspect(fit, "call"))))
+    } else if (is.character(lavaan::lavInspect(fit, "call")$model)) {
       # Case 2: Model passed directly as string
-      as.character(fit@call$model)
+      as.character(lavaan::lavInspect(fit, "call")$model)
     } else {
       # Case 3: Fall back to reconstruction
       stop("Cannot extract from call")
@@ -16838,7 +16853,7 @@ server <- function(input, output, session) {
                 history_info <- tolower(workflow$exported_history$history_summary) %||% "unknown"
                 log_notification(
                   paste0("Loaded workflow with ", history_info,
-                        " (", length(values$undo_stack), " undo steps)"),
+                         " (", length(values$undo_stack), " undo steps)"),
                   type = "message",
                   duration = 5
                 )
@@ -17580,7 +17595,7 @@ server <- function(input, output, session) {
                   filter(nchar(attrs) > 0)  |>
                   mutate(
                     attrs = purrr::map(attrs, ~stringr::str_split(.x, ",\\s*")[[1]] |>
-                                  purrr::discard(~.x == ""))  # Remove empty attributes
+                                         purrr::discard(~.x == ""))  # Remove empty attributes
                   ) |>
                   tidyr::unnest(attrs) |>
                   mutate(
@@ -23909,16 +23924,16 @@ server <- function(input, output, session) {
     req(input$lavaan_syntax)
 
     model <- tryCatch({
-        use_old_parser <- grepl("prior\\(", input$lavaan_syntax)
-        if (use_old_parser) {
-          lavaan::lavParseModelString(input$lavaan_syntax, parser = "old")
-        } else {
-          lavaan::lavaanify(input$lavaan_syntax)
-        }
-      }, error = function(e) {
-        log_notification(paste("Error parsing lavaan syntax:", e$message), type = "error")
-        return(NULL)
-      })
+      use_old_parser <- grepl("prior\\(", input$lavaan_syntax)
+      if (use_old_parser) {
+        lavaan::lavParseModelString(input$lavaan_syntax, parser = "old")
+      } else {
+        lavaan::lavaanify(input$lavaan_syntax)
+      }
+    }, error = function(e) {
+      log_notification(paste("Error parsing lavaan syntax:", e$message), type = "error")
+      return(NULL)
+    })
 
     if (!is.null(model)) {
       observed_vars <- tryCatch({
@@ -24091,6 +24106,10 @@ server <- function(input, output, session) {
       pt[target, "free"] <- 0          # Fix parameter
       pt[target, "ustart"] <- input$param_value  # Set value
 
+      pt$est <- NULL
+      pt$se <- NULL
+      pt$start <- NULL
+
       showModal(modalDialog(
         title = "Updating Model",
         "Please wait while the model refits...",
@@ -24098,7 +24117,7 @@ server <- function(input, output, session) {
       ))
 
       # Refit model with new constraint
-      fit_options <- settings$current@Options
+      fit_options <- lavaan::lavInspect(settings$current, "options")
       new_fit <- lavaan(
         model = pt,
         data = settings$data,
@@ -24113,7 +24132,7 @@ server <- function(input, output, session) {
         verbose = FALSE
       )
 
-      new_fit@ParTable$est[target] <- new_fit@ParTable$ustart[target] # fixed value, so no p-value
+      #lavaan::parTable(new_fit)$est[target] <- lavaan::parTable(new_fit)$ustart[target] # fixed value, so no p-value
 
 
       values$group_storage$sem[[group_id]]$current  <- new_fit
@@ -31829,7 +31848,8 @@ s =~ 0*t1 + 1*t2 + 2*t3 + 3*t4"
         network_edges_curvature_magnitude = input$network_edges_curvature_magnitude,
         network_edges_rotate_curvature = input$network_edges_rotate_curvature,
         network_edges_curvature_asymmetry = input$network_edges_curvature_asymmetry,
-        which_group = debounced_which_group()
+        which_group = debounced_which_group(),
+        log_fn = log_notification
       )
 
       last_valid_network_data(network_file_data()$datapath)
@@ -32630,7 +32650,8 @@ s =~ 0*t1 + 1*t2 + 2*t3 + 3*t4"
                                                       flip_direction = flip_network_layout_direction,
                                                       rotate_layout = rotate_network_layout,
                                                       rotate_angle = rotate_network_layout_angle,
-                                                      which_group = group_id)
+                                                      which_group = group_id,
+                                                      log_fn = log_notification)
 
         } else {
           # igraph or no network object
@@ -32840,7 +32861,8 @@ s =~ 0*t1 + 1*t2 + 2*t3 + 3*t4"
             apply_bipartite_edges = change_group_edge_bipartite,
             apply_bipartite_annotations = change_group_annotation_bipartite,
             last_state = last_saved_state(),
-            which_group = group_id
+            which_group = group_id,
+            log_fn = log_notification
           )
         }
 
@@ -33713,23 +33735,23 @@ s =~ 0*t1 + 1*t2 + 2*t3 + 3*t4"
   output$loop_table <- DT::renderDT({
     if (nrow(values$loops) > 0) {
       DT::datatable(values$loops,
-                selection = "multiple",
-                options = list(
-                  pageLength = 10, autoWidth = TRUE,
-                  dom = "ftip",
-                  paging = TRUE,
-                  stateSave = TRUE,
-                  rowCallback = DT::JS(
-                    "function(row, data, index) {",
-                    "  if (data[15] == true) {", #  'locked' column in the table
-                    "    $('td', row).css('background-color', '#f4cccc');", # Light red for locked rows
-                    "  } else {",
-                    "    $('td', row).css('background-color', '');", # Reset color for unlocked rows
-                    "  }",
-                    "}"
-                  )
-                ),
-                escape = FALSE, editable = TRUE
+                    selection = "multiple",
+                    options = list(
+                      pageLength = 10, autoWidth = TRUE,
+                      dom = "ftip",
+                      paging = TRUE,
+                      stateSave = TRUE,
+                      rowCallback = DT::JS(
+                        "function(row, data, index) {",
+                        "  if (data[15] == true) {", #  'locked' column in the table
+                        "    $('td', row).css('background-color', '#f4cccc');", # Light red for locked rows
+                        "  } else {",
+                        "    $('td', row).css('background-color', '');", # Reset color for unlocked rows
+                        "  }",
+                        "}"
+                      )
+                    ),
+                    escape = FALSE, editable = TRUE
       )
     } else {
       DT::datatable(data.frame())
@@ -34497,7 +34519,7 @@ s =~ 0*t1 + 1*t2 + 2*t3 + 3*t4"
 
       log_notification(
         paste0("Saved with ", workflow$exported_history$history_summary,
-              " (", history_steps, " steps, ", size_text, ")"),
+               " (", history_steps, " steps, ", size_text, ")"),
         type = "message",
         duration = 5
       )

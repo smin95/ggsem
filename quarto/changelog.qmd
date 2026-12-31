@@ -5,6 +5,11 @@ editor: visual
 
 # Changelog {.unnumbered}
 
+### ggsem 1.0.2 {.unnumbered}
+
+-   The notification system is fixed for network inputs when node clustering is applied.
+-   Integrated with future updates in `lavaan` through the public interface.
+
 ### ggsem 1.0.1 {.unnumbered}
 
 -   All required packages are part of **Imports** in DESCRIPTION.

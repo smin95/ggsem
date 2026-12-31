@@ -856,12 +856,12 @@ fit_to_lavstring <- function(fit) {
 
   # Try to extract from call first (preserves original formatting)
   model_string <- tryCatch({
-    if (is.name(fit@call$model)) {
+    if (is.name(lavaan::lavInspect(fit, "call")$model)) {
       # Case 1: Model stored in a variable
-      eval(fit@call$model, envir = environment(fit@call))
-    } else if (is.character(fit@call$model)) {
+      eval(lavaan::lavInspect(fit, "call")$model, envir = environment(as.call(lavaan::lavInspect(fit, "call"))))
+    } else if (is.character(lavaan::lavInspect(fit, "call")$model)) {
       # Case 2: Model passed directly as string
-      as.character(fit@call$model)
+      as.character(lavaan::lavInspect(fit, "call")$model)
     } else {
       # Case 3: Fall back to reconstruction
       stop("Cannot extract from call")
